@@ -201,3 +201,10 @@ Content-Type: `<media-type>`; xx=xxx
 - `charset` 编码方式， 比如说 utf-8
 
 - `boundary` body 当中不同部分的分隔符, 见于 `multipart/form-data`
+
+---
+
+更多的详细内容可以参考
+
+- <https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview>
+- <https://wiki.archlinux.org/title/Category:Web>
