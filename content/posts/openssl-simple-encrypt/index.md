@@ -73,3 +73,34 @@ cat output.dec
 ```
 
 ---
+
+## Manual Password & base64
+
+For some data that you want to encrypt fast and encoded with base64. You can follow steps as below
+
+```sh
+openssl aes-256-cbc -e -pbkdf2 -in input.txt -out output.enc -a
+# enter AES-256-CBC encryption password:
+# Verifying - enter AES-256-CBC encryption password:
+```
+
+Note that without the `-k` and `-kfile` flag, we need to enter the password manually
+
+`-a` means encode with base64, you can also use `-base64` flag to make it more clear
+
+```sh
+cat output.enc
+# U2FsdGVkX1/NUaZWAeeXxOXGt8TX34644RyMMx0BcdMBZd2k1y9+16u3EPbKnKC2
+```
+
+Then we can just decrypted this file with password
+
+```sh
+openssl aes-256-cbc -a -d -pbkdf2 -in output.enc -out output.dec -k 123456
+
+cat output.dec
+# this is a simple file
+```
+
+Use `-k <key>` to decrypt this file
+Note that make use `-a` flag here, or we will get an error like this `bad magic number`
